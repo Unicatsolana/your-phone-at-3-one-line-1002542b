@@ -14,11 +14,19 @@ LINE = (
 )
 
 
+def check(line: str) -> str:
+    """Gate mirror: UTF-8 text, 1-140 characters, one sentence."""
+    if not 1 <= len(line) <= 140:
+        raise ValueError(f"line is {len(line)} characters, limit is 140")
+    if "\n" in line or not line.strip():
+        raise ValueError("line must be one non-empty sentence")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 140, len(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(check(LINE))
 
 
 if __name__ == "__main__":
